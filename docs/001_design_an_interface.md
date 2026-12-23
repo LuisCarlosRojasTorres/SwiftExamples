@@ -219,3 +219,90 @@ struct FeatureCard: View {
 ```
 
 ![alt text](001_006.png)
+
+## 6 Combine screens with TabView
+
+``` swift
+import SwiftUI
+
+
+struct ContentView: View {
+    var body: some View {
+        TabView {
+            WelcomePage()
+            FeaturesPage()
+        }
+        .tabViewStyle(.page) // lets you swipe left and right to change views
+    }
+}
+
+
+#Preview {
+    ContentView()
+}
+```
+
+# 7 Define colors in the asset catalog
+- Define colors in the `asset catalog`
+- Use the + button at the bottom of the assets list to create a color set.
+  - `GradientTop.`: `Red 0.852, Green 0.646, Blue 0.847`
+    - View > Inspectors > Show Inspector.
+    - click and choose None to use the same color for both light and dark appearance.
+  - `GradientBottom`: `Red 0.954, Green 0.529, Blue 0.385.`
+
+
+``` swift
+import SwiftUI
+
+
+let gradientColors: [Color] = [
+    .gradientTop,
+    .gradientBottom
+]
+
+
+struct ContentView: View {
+    var body: some View {
+        TabView {
+            WelcomePage()
+            FeaturesPage()
+        }
+        .tabViewStyle(.page)
+    }
+}
+
+
+#Preview {
+    ContentView()
+}
+```
+
+## 8 Improve your app design
+
+``` swift
+import SwiftUI
+
+
+let gradientColors: [Color] = [
+    .gradientTop,
+    .gradientBottom
+]
+
+
+struct ContentView: View {
+    var body: some View {
+        TabView {
+            WelcomePage()
+            FeaturesPage()
+        }
+        .background(Gradient(colors: gradientColors))
+        .tabViewStyle(.page)
+        .foregroundStyle(.white)
+    }
+}
+
+
+#Preview {
+    ContentView()
+}
+```
