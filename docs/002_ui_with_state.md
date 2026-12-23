@@ -297,3 +297,5 @@ struct DiceView: View {
     DiceView()
 }
 ```
+
+![alt text](002_003.png)
