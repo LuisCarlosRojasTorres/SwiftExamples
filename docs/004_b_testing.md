@@ -282,3 +282,112 @@ struct ScoreKeeperTests {
 ```
 
 - Run: `Product > Test`. 
+
+## 8 Create a game settings view
+- Add a startingPoints property to keep track of the points each player should start with. Annotate this property with @Binding.
+- A `@Binding` connects a property to a source of truth stored elsewhere, instead of storing data directly. Introducing this property causes an error in the preview, which you’ll fix in the next step.
+- The `@Previewable` macro lets you use dynamic properties inline in previews. You only use it inside a #Preview body.
+
+``` swift
+import SwiftUI
+
+
+struct SettingsView: View {
+    @Binding var startingPoints: Int
+
+    var body: some View {
+        VStack(alignment: .leading) {
+            Text("Game Rules")
+                .font(.headline)
+            Divider()
+            Picker("Starting points", selection: $startingPoints) {
+                Text("0 starting points")
+                    .tag(0)
+                Text("10 starting points")
+                    .tag(10)
+                Text("20 starting points")
+                    .tag(20)
+            }
+        }
+        .padding()
+        .background(.thinMaterial, in: .rect(cornerRadius: 10.0)) // Adiciona borda
+    }
+}
+
+#Preview {
+    @Previewable @State var startingPoints = 10
+    SettingsView(startingPoints: $startingPoints)
+}
+```
+
+![alt text](004b001.png)
+
+- Now update the `ContentView`
+
+``` swift
+import SwiftUI
+
+struct ContentView: View {
+    @State private var scoreboard = Scoreboard()
+    @State private var startingPoints = 0
+
+    var body: some View {
+        VStack(alignment: .leading) {
+            Text("Score Keeper")
+                .font(.title)
+                .bold()
+                .padding(.bottom)
+
+
+            SettingsView(startingPoints: $startingPoints)
+
+            Grid {
+                GridRow {
+                    Text("Player")
+                        .gridColumnAlignment(.leading)
+                    Text("Score")
+                }
+                .font(.headline)
+
+
+                ForEach($scoreboard.players) { $player in
+                    GridRow {
+                        TextField("Name", text: $player.name)
+                        Text("\(player.score)")
+                        Stepper("\(player.score)", value: $player.score)
+                            .labelsHidden()
+                    }
+                }
+            }
+            .padding(.vertical)
+
+            Button("Add Player", systemImage: "plus") {
+                scoreboard.players.append(Player(name: "", score: 0))
+            }
+
+            Spacer()
+
+            switch scoreboard.state {
+            case .setup:
+                Button("Start Game", systemImage: "play.fill") {
+                    scoreboard.state = .playing
+                    scoreboard.resetScores(to: startingPoints)
+                }
+            case .playing:
+                Button("End Game", systemImage: "stop.fill") {
+                    scoreboard.state = .gameOver
+                }
+            case .gameOver:
+                Button("Reset Game", systemImage: "arrow.counterclockwise") {
+                    scoreboard.state = .setup
+                }
+            }
+        }
+        .padding()
+    }
+}
+
+#Preview {
+    ContentView()
+}
+```
