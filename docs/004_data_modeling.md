@@ -1,0 +1,6 @@
+- [Reference](https://developer.apple.com/tutorials/develop-in-swift/welcome-to-data-modeling)
+- Topics:
+  - own Data types
+  - Tests
+  - SwiftData
+  - Share and coordinate datamodels across complex apps.
